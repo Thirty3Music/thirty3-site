@@ -479,7 +479,7 @@
 
     // Lägg in ditt artwork här (du kan använda bild, video, eller båda):
     const COVER_IMAGE = "images%3Asini-cover.jpg"; // Matchar filen images:sini-cover.jpg i vault-33x9
-    const COVER_VIDEO = "";                       // Tom så att bilden visas i stället för en saknad video
+    const COVER_VIDEO = "sini-loop.mp4";            // Tom så att bilden visas i stället för en saknad video
 
     // Alla 16 spår i rätt ordning (lägg dina .mp3-filer i mappen audio/):
     const tracks = [
@@ -509,7 +509,7 @@
     const artworkContainer = document.getElementById("artworkContainer");
     if (COVER_VIDEO) {
       artworkContainer.innerHTML = `
-        <video autoplay loop muted playsinline poster="${COVER_IMAGE}">
+        <video loop muted playsinline poster="${COVER_IMAGE}">
           <source src="${COVER_VIDEO}" type="video/mp4" />
         </video>
       `;
@@ -521,6 +521,7 @@
     const audioPlayer = document.getElementById("audioPlayer");
     const playPauseBtn = document.getElementById("playPauseBtn");
     const vinylDisc = document.getElementById("vinylDisc");
+    const coverVideoEl = artworkContainer.querySelector("video");
 
     let currentIndex = 0;
     let isPlaying = false;
@@ -588,8 +589,10 @@
       playPauseBtn.textContent = isPlaying ? "❚❚ PAUSE" : "▶ LISTEN NOW";
       if (isPlaying) {
         vinylDisc.classList.add("spinning");
+        if (coverVideoEl) coverVideoEl.play();
       } else {
         vinylDisc.classList.remove("spinning");
+        if (coverVideoEl) coverVideoEl.pause();
       }
       renderTracks();
     }
