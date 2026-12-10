@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Hindrar Google från att indexera din hemliga länk -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>THIRTY3 — Private Album Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #070d0b;
+      --surface-color: #0e1714;
+      --accent-green: #2fe696;
+      --text-primary: #f2f5f3;
+      --text-secondary: #83918b;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 25% 50%, #0d1d18 0%, var(--bg-color) 70%);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem 5%;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .status-badge {
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: none;
+      color: var(--text-secondary);
+    }
+
+    /* Main 2-Column Layout */
+    main {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 5rem;
+      max-width: 1280px;
+      width: 100%;
+      margin: 3rem auto;
+    }
+
+    /* Left: Video Cover + Vinyl */
+    .artwork-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .cover-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #111;
+      z-index: 2;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .cover-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      margin-top: 0.4rem;
+      line-height: 1.1;
+    }
+
+    /* Vinyl Disc sticking out to the right */
+    .vinyl {
+      position: absolute;
+      right: -34%;
+      width: 92%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      z-index: 1;
+      background:
+        radial-gradient(circle at center, var(--accent-green) 0%, #143d2b 16%, #090909 17%, #141414 28%, #0a0a0a 30%, #161616 45%, #090909 47%, #151515 62%, #080808 64%, #121212 100%);
+      box-shadow: 10px 10px 40px rgba(0, 0, 0, 0.8);
+      transition: transform 0.6s ease;
+    }
+
+    .vinyl::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: var(--bg-color);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .vinyl.spinning {
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Right: Album Info & Tracklist */
+    .album-details {
+      padding-left: 2rem;
+    }
+
+    .release-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      font-weight: 500;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: #05140d;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Tracklist */
+    .tracklist {
+      list-style: none;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .track-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr auto;
+      align-items: center;
+      padding: 0.85rem 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .track-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .track-num {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+
+    .track-title {
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .track-time {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-item.active .track-title,
+    .track-item.active .track-num {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Progress bar on active track (like track 03 in reference) */
+    .track-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--text-primary);
+      transition: width 0.1s linear;
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding-top: 1rem;
+    }
+
+    footer a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .artwork-wrapper {
+        max-width: 340px;
+      }
+      .vinyl {
+        right: -22%;
+      }
+      .album-details {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="https://thirty3music.github.io/thirty3-site/" class="brand">THIRTY3</a>
+    <span class="status-badge">Private Event Access</span>
+  </header>
+
+  <main>
+    <!-- Vänster kolumn: Rörlig video + Vinyl -->
+    <div class="artwork-wrapper">
+      <div class="cover-box">
+        <video id="coverVideo" autoplay loop muted playsinline>
+          <source src="videos/album-loop.mp4" type="video/mp4" />
+        </video>
+        <div class="cover-overlay">
+          <div>
+            <div class="cover-top">
+              <span>THIRTY3</span>
+              <span>LP 01</span>
+            </div>
+            <div class="cover-title" id="coverAlbumTitle">Album Title</div>
+          </div>
+        </div>
+      </div>
+      <div class="vinyl" id="vinylDisc"></div>
+    </div>
+
+    <!-- Höger kolumn: Info, Nedladdning & Låtlista -->
+    <div class="album-details">
+      <div class="release-tag">PRIVATE PRE-RELEASE STREAM</div>
+      <h1 id="mainAlbumTitle">Album Title</h1>
+      <div class="meta" id="albumMeta">Thirty3 • 6 songs • Bonus Pack Included</div>
+
+      <div class="actions">
+        <button class="btn-primary" id="playPauseBtn">▶ Listen now</button>
+        <!-- Länk till din ZIP-fil eller Google Drive / Dropbox med album + bonus content -->
+        <a href="downloads/THIRTY3-Album-BonusPack.zip" download class="btn-secondary">
+          ↓ Download Album & Bonus Pack
+        </a>
+      </div>
+
+      <ul class="tracklist" id="tracklist"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <span>sound over style — emotion over ego</span>
+    <a href="https://thirty3music.github.io/thirty3-site/">Back to main site</a>
+  </footer>
+
+  <audio id="audioPlayer"></audio>
+
+  <script>
+    // ==========================================
+    // KONFIGURATION: Ändra dina låtar & videos här
+    // ==========================================
+    const ALBUM_NAME = "DISTORTED // ECHOES";
+
+    const tracks = [
+      {
+        num: "01",
+        title: "Track One",
+        duration: "3:42",
+        audioSrc: "audio/01-track.mp3",
+        videoSrc: "videos/loop-01.mp4" // Valfri unik loop-video per spår
+      },
+      {
+        num: "02",
+        title: "Track Two",
+        duration: "4:05",
+        audioSrc: "audio/02-track.mp3",
+        videoSrc: "videos/loop-02.mp4"
+      },
+      {
+        num: "03",
+        title: "Track Three",
+        duration: "3:18",
+        audioSrc: "audio/03-track.mp3",
+        videoSrc: "videos/loop-03.mp4"
+      },
+      {
+        num: "04",
+        title: "Track Four",
+        duration: "3:51",
+        audioSrc: "audio/04-track.mp3",
+        videoSrc: "videos/loop-01.mp4"
+      }
+    ];
+
+    // ==========================================
+    // SPELARLOGIK (Behöver ej ändras)
+    // ==========================================
+    document.getElementById("coverAlbumTitle").textContent = ALBUM_NAME;
+    document.getElementById("mainAlbumTitle").textContent = ALBUM_NAME;
+    document.getElementById("albumMeta").textContent = `Thirty3 • ${tracks.length} songs • Bonus Pack Included`;
+
+    const tracklistEl = document.getElementById("tracklist");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const coverVideo = document.getElementById("coverVideo");
+
+    let currentIndex = 0;
+    let isPlaying = false;
+
+    function renderTracks() {
+      tracklistEl.innerHTML = "";
+      tracks.forEach((track, index) => {
+        const li = document.createElement("li");
+        li.className = "track-item" + (index === currentIndex ? " active" : "");
+        li.innerHTML = `
+          <span class="track-num">${index === currentIndex && isPlaying ? "ılı" : track.num}</span>
+          <span class="track-title">${track.title}</span>
+          <span class="track-time">${track.duration}</span>
+          <div class="track-progress" id="progress-${index}"></div>
+        `;
+        li.addEventListener("click", (e) => {
+          if (index === currentIndex) {
+            // Klicka på aktiv låt för att spola eller pausa
+            const rect = li.getBoundingClientRect();
+            const clickRatio = (e.clientX - rect.left) / rect.width;
+            if (audioPlayer.duration) {
+              audioPlayer.currentTime = clickRatio * audioPlayer.duration;
+            }
+            if (!isPlaying) playTrack(index);
+          } else {
+            playTrack(index);
+          }
+        });
+        tracklistEl.appendChild(li);
+      });
+    }
+
+    function playTrack(index) {
+      currentIndex = index;
+      const track = tracks[index];
+      audioPlayer.src = track.audioSrc;
+      audioPlayer.play();
+      isPlaying = true;
+
+      // Byt omslagsvideo om spåret har en ny videoSrc
+      if (track.videoSrc && !coverVideo.currentSrc.endsWith(track.videoSrc)) {
+        coverVideo.src = track.videoSrc;
+        coverVideo.play();
+      }
+
+      updateUI();
+    }
+
+    function togglePlay() {
+      if (!audioPlayer.src) {
+        playTrack(0);
+        return;
+      }
+      if (isPlaying) {
+        audioPlayer.pause();
+        isPlaying = false;
+      } else {
+        audioPlayer.play();
+        isPlaying = true;
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      playPauseBtn.textContent = isPlaying ? "❚❚ Pause" : "▶ Listen now";
+      if (isPlaying) {
+        vinylDisc.classList.add("spinning");
+      } else {
+        vinylDisc.classList.remove("spinning");
+      }
+      renderTracks();
+    }
+
+    playPauseBtn.addEventListener("click", togglePlay);
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      if (!audioPlayer.duration) return;
+      const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+      const bar = document.getElementById(`progress-${currentIndex}`);
+      if (bar) bar.style.width = `${percent}%`;
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      if (currentIndex + 1 < tracks.length) {
+        playTrack(currentIndex + 1);
+      } else {
+        isPlaying = false;
+        updateUI();
+      }
+    });
+
+    renderTracks();
+  </script>
+</body>
+</html>
