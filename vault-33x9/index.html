@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Exakt färgpalett från din referensbild */
       --bg-void: #08090c;
       --navy-deep: #0d1221;
       --navy-mid: #1a2844;
@@ -43,7 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle scanline/noise texture */
     body::before {
       content: "";
       position: fixed;
@@ -83,20 +81,26 @@
     /* Main 2-Column Layout */
     main {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      align-items: center;
+      grid-template-columns: 1.05fr 1.15fr;
+      align-items: start;
       gap: 5rem;
       max-width: 1280px;
       width: 100%;
       margin: 2.5rem auto;
     }
 
-    /* Left: Vinyl Sleeve + Obi Strip + Vinyl Disc */
+    /* Left: Vinyl Sleeve + Obi Strip + Vinyl Disc (Sticky vid scroll) */
+    .artwork-column {
+      position: sticky;
+      top: 2.5rem;
+      padding-top: 1rem;
+    }
+
     .artwork-wrapper {
       position: relative;
       display: flex;
       align-items: center;
-      max-width: 470px;
+      max-width: 450px;
       width: 100%;
     }
 
@@ -111,11 +115,11 @@
       display: flex;
     }
 
-    /* Obi-strip på vänsterkanten (som på Slow Tides-bilden) */
+    /* Obi-strip på vänsterkanten */
     .obi-strip {
       position: relative;
       z-index: 4;
-      width: 56px;
+      width: 54px;
       height: 100%;
       background: linear-gradient(180deg, var(--blue-slate) 0%, var(--navy-mid) 100%);
       border-right: 1px solid rgba(219, 230, 242, 0.25);
@@ -158,16 +162,17 @@
       text-transform: uppercase;
     }
 
-    /* Video-delen till höger om Obi-stripen */
-    .video-area {
+    /* Artwork-yta (Bild eller Video) */
+    .media-area {
       position: relative;
       flex: 1;
       height: 100%;
-      background: #000;
+      background: #040507;
       overflow: hidden;
     }
 
-    .video-area video {
+    .media-area img,
+    .media-area video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -177,7 +182,7 @@
     /* Vinylskiva som sticker ut till höger */
     .vinyl {
       position: absolute;
-      right: -35%;
+      right: -34%;
       width: 92%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
@@ -196,7 +201,6 @@
       justify-content: center;
     }
 
-    /* Etikett på vinylen som snurrar med */
     .vinyl-label {
       width: 34%;
       height: 34%;
@@ -223,7 +227,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Right Column: Flyer-inspirerad typografi + Tracklist */
+    /* Right Column: Album Title, Actions & 16-Tracklist */
     .album-details {
       padding-left: 2.5rem;
     }
@@ -233,21 +237,20 @@
       font-size: 0.7rem;
       letter-spacing: 0.14em;
       color: var(--blue-steel);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       text-transform: uppercase;
     }
 
-    /* Blå highlight-box som på din releaseparty-bild */
     .title-highlight {
       display: inline-block;
       background: linear-gradient(90deg, var(--blue-electric) 0%, var(--blue-slate) 100%);
       color: var(--bg-void);
       font-family: 'Silkscreen', monospace;
-      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
       font-weight: 700;
       padding: 0.25rem 0.75rem;
       line-height: 1.15;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       box-shadow: 0 0 25px rgba(27, 141, 255, 0.35);
     }
 
@@ -262,25 +265,14 @@
     .meta {
       font-size: 0.78rem;
       color: var(--blue-steel);
-      margin-bottom: 1.75rem;
-      line-height: 1.6;
-    }
-
-    .meta span.pill {
-      display: inline-block;
-      background: var(--navy-mid);
-      color: var(--ice-white);
-      padding: 0.1rem 0.45rem;
-      margin: 0.15rem 0.15rem 0.15rem 0;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.68rem;
+      margin-bottom: 1.5rem;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
     }
 
     .btn-primary {
@@ -294,12 +286,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.2s;
     }
 
     .btn-primary:hover {
       background: var(--blue-steel);
-      color: var(--bg-void);
     }
 
     .btn-secondary {
@@ -328,9 +319,9 @@
     .track-item {
       position: relative;
       display: grid;
-      grid-template-columns: 2.5rem 1fr auto;
+      grid-template-columns: 2.6rem 1fr auto;
       align-items: center;
-      padding: 0.85rem 0.5rem;
+      padding: 0.7rem 0.5rem;
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.82rem;
       cursor: pointer;
@@ -354,7 +345,8 @@
 
     .track-time {
       color: var(--blue-slate);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .track-item.active .track-title,
@@ -382,6 +374,7 @@
       font-size: 0.72rem;
       color: var(--blue-slate);
       padding-top: 1.5rem;
+      margin-top: 2rem;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -396,6 +389,9 @@
       main {
         grid-template-columns: 1fr;
         gap: 3rem;
+      }
+      .artwork-column {
+        position: static;
       }
       .artwork-wrapper {
         max-width: 340px;
@@ -417,50 +413,48 @@
   </header>
 
   <main>
-    <!-- Vänster kolumn: Fodral med Obi-strip + Video + Vinyl -->
-    <div class="artwork-wrapper">
-      <div class="cover-box">
-        <div class="obi-strip">
-          <div class="obi-code">T3-LP<br>001</div>
-          <div class="obi-vertical-title">
-            Sini
-            <span class="obi-vertical-sub">THIRTY3</span>
+    <!-- Vänster kolumn: Fodral med Obi-strip + Ditt Artwork + Vinyl -->
+    <div class="artwork-column">
+      <div class="artwork-wrapper">
+        <div class="cover-box">
+          <div class="obi-strip">
+            <div class="obi-code">T3-LP<br>001</div>
+            <div class="obi-vertical-title">
+              Sini
+              <span class="obi-vertical-sub">THIRTY3</span>
+            </div>
+            <div class="obi-code">STEREO<br>33 RPM</div>
           </div>
-          <div class="obi-code">STEREO<br>33 RPM</div>
-        </div>
-        <div class="video-area">
-          <!-- Byt src till din blå/vita loop-video -->
-          <video id="coverVideo" autoplay loop muted playsinline poster="images/sini-cover.jpg">
-            <source src="videos/sini-loop-01.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
 
-      <div class="vinyl" id="vinylDisc">
-        <div class="vinyl-label">
-          <span>SINI</span>
-          <span>THIRTY3</span>
+          <!-- Här laddas din bild eller rörliga video automatiskt -->
+          <div class="media-area" id="artworkContainer"></div>
+        </div>
+
+        <div class="vinyl" id="vinylDisc">
+          <div class="vinyl-label">
+            <span>SINI</span>
+            <span>THIRTY3</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Höger kolumn: Titel, Event-info, Nedladdning & Låtlista -->
+    <!-- Höger kolumn: Titel, Bonus-knapp & alla 16 spår -->
     <div class="album-details">
-      <div class="release-tag">PRIVATE STREAM & BONUS ARCHIVE</div>
+      <div class="release-tag">ALBUM RELEASE: 31 DECEMBER 2026</div>
       <div>
         <h1 class="title-highlight">thirty3 'sini'</h1>
         <span class="live-tag">LP</span>
       </div>
 
-      <div class="meta" id="albumMeta">
-        Releaseparty with <span class="pill">Sofiia Butiaga</span><br>
-        DJ set by <span class="pill">In-Soo</span> <span class="pill">Tetsudou</span> <span class="pill">Beauty96</span>
+      <div class="meta">
+        Thirty3 • 16 tracks • Exclusive pre-release stream & bonus visuals
       </div>
 
       <div class="actions">
         <button class="btn-primary" id="playPauseBtn">▶ LISTEN NOW</button>
-        <a href="downloads/THIRTY3-Sini-Album-BonusPack.zip" download class="btn-secondary">
-          ↓ DOWNLOAD ALBUM + BONUS
+        <a id="bonusDownloadBtn" href="#" target="_blank" rel="noopener" class="btn-secondary">
+          ↓ BONUS PACK & VISUALS (DRIVE)
         </a>
       </div>
 
@@ -476,51 +470,68 @@
   <audio id="audioPlayer"></audio>
 
   <script>
-    // ==========================================
-    // KONFIGURATION: Fyll i dina spår & videos för Sini
-    // ==========================================
+    // =========================================================================
+    // 1. ENKEL KONFIGURATION: Ändra bara här!
+    // =========================================================================
+
+    // Klistra in länken till din Google Drive-mapp med bonusmaterial & visuals:
+    const DRIVE_BONUS_LINK = "https://drive.google.com/drive/folders/DIN-MAPP-LANK-HAR";
+
+    // Lägg in ditt artwork här (du kan använda bild, video, eller båda):
+    const COVER_IMAGE = "images/sini-artwork.jpg"; // Sökväg till din omslagsbild
+    const COVER_VIDEO = "videos/sini-loop.mp4";    // Sökväg till din loop-video (lämna "" om du bara har bild)
+
+    // Alla 16 spår i rätt ordning (lägg dina .mp3-filer i mappen audio/):
     const tracks = [
-      {
-        num: "01",
-        title: "Track 01",
-        duration: "3:42",
-        audioSrc: "audio/01-track.mp3",
-        videoSrc: "videos/sini-loop-01.mp4"
-      },
-      {
-        num: "02",
-        title: "Track 02",
-        duration: "4:05",
-        audioSrc: "audio/02-track.mp3",
-        videoSrc: "videos/sini-loop-02.mp4"
-      },
-      {
-        num: "03",
-        title: "Track 03",
-        duration: "3:18",
-        audioSrc: "audio/03-track.mp3",
-        videoSrc: "videos/sini-loop-03.mp4"
-      },
-      {
-        num: "04",
-        title: "Track 04",
-        duration: "3:51",
-        audioSrc: "audio/04-track.mp3",
-        videoSrc: "videos/sini-loop-01.mp4"
-      }
+      { num: "01", title: "Take 4",              audioSrc: "audio/01-take-4.mp3" },
+      { num: "02", title: "Ingen Död",           audioSrc: "audio/02-ingen-dod.mp3" },
+      { num: "03", title: "3Am.Drm",             audioSrc: "audio/03-3am-drm.mp3" },
+      { num: "04", title: "Vertiginous",         audioSrc: "audio/04-vertiginous.mp3" },
+      { num: "05", title: "Chaos Bloom",         audioSrc: "audio/05-chaos-bloom.mp3" },
+      { num: "06", title: "Slowcode 172",        audioSrc: "audio/06-slowcode-172.mp3" },
+      { num: "07", title: "Veins of Sound",      audioSrc: "audio/07-veins-of-sound.mp3" },
+      { num: "08", title: "Soft Collapse",       audioSrc: "audio/08-soft-collapse.mp3" },
+      { num: "09", title: "2C",                  audioSrc: "audio/09-2c.mp3" },
+      { num: "10", title: "After the Last Word", audioSrc: "audio/10-after-the-last-word.mp3" },
+      { num: "11", title: "Erode",               audioSrc: "audio/11-erode.mp3" },
+      { num: "12", title: "beforerave",          audioSrc: "audio/12-beforerave.mp3" },
+      { num: "13", title: "O_D Off",             audioSrc: "audio/13-o-d-off.mp3" },
+      { num: "14", title: "AST",                 audioSrc: "audio/14-ast.mp3" },
+      { num: "15", title: "Paragon",             audioSrc: "audio/15-paragon.mp3" },
+      { num: "16", title: "PGFall",              audioSrc: "audio/16-pgfall.mp3" }
     ];
 
-    // ==========================================
-    // SPELARLOGIK
-    // ==========================================
+    // =========================================================================
+    // 2. AUTOMATISK HANTERING AV ARTWORK, DRIVE-LÄNK & LJUDSPELARE
+    // =========================================================================
+    document.getElementById("bonusDownloadBtn").href = DRIVE_BONUS_LINK;
+
+    const artworkContainer = document.getElementById("artworkContainer");
+    if (COVER_VIDEO) {
+      artworkContainer.innerHTML = `
+        <video autoplay loop muted playsinline poster="${COVER_IMAGE}">
+          <source src="${COVER_VIDEO}" type="video/mp4" />
+        </video>
+      `;
+    } else if (COVER_IMAGE) {
+      artworkContainer.innerHTML = `<img src="${COVER_IMAGE}" alt="Thirty3 - Sini Artwork" />`;
+    }
+
     const tracklistEl = document.getElementById("tracklist");
     const audioPlayer = document.getElementById("audioPlayer");
     const playPauseBtn = document.getElementById("playPauseBtn");
     const vinylDisc = document.getElementById("vinylDisc");
-    const coverVideo = document.getElementById("coverVideo");
 
     let currentIndex = 0;
     let isPlaying = false;
+
+    // Hjälpfunktion som läser av låtens längd automatiskt från MP3-filen
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return "--:--";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
 
     function renderTracks() {
       tracklistEl.innerHTML = "";
@@ -530,7 +541,7 @@
         li.innerHTML = `
           <span class="track-num">${index === currentIndex && isPlaying ? "ılı" : track.num}</span>
           <span class="track-title">${track.title}</span>
-          <span class="track-time">${track.duration}</span>
+          <span class="track-time" id="time-${index}">${track.duration || ""}</span>
           <div class="track-progress" id="progress-${index}"></div>
         `;
         li.addEventListener("click", (e) => {
@@ -555,12 +566,6 @@
       audioPlayer.src = track.audioSrc;
       audioPlayer.play();
       isPlaying = true;
-
-      if (track.videoSrc && !coverVideo.currentSrc.endsWith(track.videoSrc)) {
-        coverVideo.src = track.videoSrc;
-        coverVideo.play();
-      }
-
       updateUI();
     }
 
@@ -590,6 +595,12 @@
     }
 
     playPauseBtn.addEventListener("click", togglePlay);
+
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      tracks[currentIndex].duration = formatTime(audioPlayer.duration);
+      const timeEl = document.getElementById(`time-${currentIndex}`);
+      if (timeEl) timeEl.textContent = tracks[currentIndex].duration;
+    });
 
     audioPlayer.addEventListener("timeupdate", () => {
       if (!audioPlayer.duration) return;
