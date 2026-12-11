@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Tiny5&display=swap" rel="stylesheet">
+  <style>
     :root {
       --bg-void: #08090c;
       --navy-deep: #0d1221;
@@ -32,7 +33,7 @@
         radial-gradient(circle at 80% 80%, rgba(59, 105, 138, 0.2) 0%, transparent 50%),
         var(--bg-void);
       color: var(--ice-white);
-      font-family: "Tiny5", monospace, sans-serif;
+      font-family: 'Space Mono', monospace;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -244,11 +245,12 @@
       display: inline-block;
       background: linear-gradient(90deg, var(--blue-electric) 0%, var(--blue-slate) 100%);
       color: var(--bg-void);
-      font-family: 'Silkscreen', monospace;
-      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-      font-weight: 700;
+      font-family: 'Tiny5', monospace;
+      font-size: clamp(2.1rem, 3.5vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
       padding: 0.25rem 0.75rem;
-      line-height: 1.15;
+      line-height: 1.1;
       margin-bottom: 0.75rem;
       box-shadow: 0 0 25px rgba(27, 141, 255, 0.35);
     }
@@ -478,7 +480,7 @@
 
     // Lägg in ditt artwork här (du kan använda bild, video, eller båda):
     const COVER_IMAGE = "images%3Asini-cover.jpg"; // Matchar filen images:sini-cover.jpg i vault-33x9
-    const COVER_VIDEO = "sini-loop.mp4";            // Tom så att bilden visas i stället för en saknad video
+    const COVER_VIDEO = "sini-loop.mp4";
 
     // Alla 16 spår i rätt ordning (lägg dina .mp3-filer i mappen audio/):
     const tracks = [
@@ -498,7 +500,7 @@
       { num: "14", title: "AST",                 audioSrc: "AST.mp3" },
       { num: "15", title: "Paragon",             audioSrc: "Paragon.mp3" },
       { num: "16", title: "PGFall",              audioSrc: "PGFall.mp3" }
-];
+    ];
 
     // =========================================================================
     // 2. AUTOMATISK HANTERING AV ARTWORK, DRIVE-LÄNK & LJUDSPELARE
